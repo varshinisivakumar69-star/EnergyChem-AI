@@ -1,4 +1,3 @@
-
 import streamlit as st
 import csv
 import io
@@ -9,7 +8,7 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("⚡ EnergyChem AI")
+("⚡ EnergyChem AI")
 st.subheader("Intelligent Industrial Problem Analyzer")
 st.write(
     "A computational tool for identifying industrial energy problems "
@@ -122,7 +121,44 @@ if st.button("🔍 Analyze Industrial Problem", type="primary"):
 
 st.divider()
 
-st.header("2. Compressed-Air Energy Calculator")
+st.header("2. Industrial Compressed-Air System Visualizer")
+
+st.markdown("""
+<div style="background:#101f38;padding:22px;border-radius:14px;color:white;">
+<h3 style="color:#60a5fa;text-align:center;">HOW COMPRESSED AIR FLOWS</h3>
+<div style="display:flex;justify-content:space-around;align-items:center;gap:8px;flex-wrap:wrap;text-align:center;">
+<div style="background:#1e40af;padding:16px;border-radius:10px;min-width:115px;">
+<div style="font-size:30px;">⚙️</div>
+<b>Compressor</b>
+<p style="font-size:12px;">Generates air</p>
+</div>
+<div style="color:#60a5fa;font-size:25px;">➜</div>
+<div style="background:#1e40af;padding:16px;border-radius:10px;min-width:115px;">
+<div style="font-size:30px;">🛢️</div>
+<b>Air Receiver</b>
+<p style="font-size:12px;">Stores air</p>
+</div>
+<div style="color:#60a5fa;font-size:25px;">➜</div>
+<div style="background:#1e40af;padding:16px;border-radius:10px;min-width:115px;">
+<div style="font-size:30px;">🔵</div>
+<b>Pipeline</b>
+<p style="font-size:12px;">Distributes air</p>
+</div>
+<div style="color:#60a5fa;font-size:25px;">➜</div>
+<div style="background:#166534;padding:16px;border-radius:10px;min-width:115px;">
+<div style="font-size:30px;">🏭</div>
+<b>End Use</b>
+<p style="font-size:12px;">Runs equipment</p>
+</div>
+</div>
+<div style="margin-top:18px;background:#422006;padding:12px;border-radius:9px;text-align:center;">
+<span style="color:#facc15;font-weight:bold;">⚠ LEAKAGE RISK</span>
+<p style="margin:5px 0 0;">Leaks may occur at pipe joints, valves and connections.</p>
+</div>
+</div>
+""", unsafe_allow_html=True)
+
+st.header("3. Compressed-Air Energy Calculator")
 st.write(
     "Enter measured plant information to estimate annual energy use, "
     "leakage-associated energy and potential savings."
@@ -182,6 +218,48 @@ if st.button("Calculate Energy and Savings", type="primary"):
     remaining_energy = annual_energy - recovered_energy
     remaining_cost = remaining_energy * tariff
 
+    st.subheader("📊 Energy Consumption Analysis")
+
+    st.caption("Current consumption compared with projected consumption after estimated leakage recovery.")
+
+    max_energy = max(annual_energy, 1)
+
+    current_width = annual_energy / max_energy * 100
+    projected_width = remaining_energy / max_energy * 100
+    saved_width = recovered_energy / max_energy * 100
+
+    st.markdown("### Energy Consumption Comparison")
+
+    st.markdown(f"""
+    <div style="background:#101f38;padding:22px;border-radius:14px;color:white;">
+      <p style="color:#93c5fd;">CURRENT ENERGY</p>
+      <div style="background:#334155;border-radius:8px;height:22px;">
+        <div style="background:#2563eb;width:{current_width}%;height:22px;border-radius:8px;"></div>
+      </div>
+      <b>{annual_energy:,.0f} kWh/year</b>
+
+      <p style="color:#86efac;margin-top:18px;">PROJECTED ENERGY</p>
+      <div style="background:#334155;border-radius:8px;height:22px;">
+        <div style="background:#16a34a;width:{projected_width}%;height:22px;border-radius:8px;"></div>
+      </div>
+      <b>{remaining_energy:,.0f} kWh/year</b>
+
+      <p style="color:#facc15;margin-top:18px;">POTENTIAL ENERGY SAVED</p>
+      <b>{recovered_energy:,.0f} kWh/year</b>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.metric(
+        "Estimated Annual Energy Saved",
+        f"{recovered_energy:,.0f} kWh"
+    )
+
+    st.metric(
+        "Estimated Annual Energy Saved",
+        f"{recovered_energy:,.0f} kWh"
+    )
+
+
     st.subheader("Estimated results")
 
     a, b, c = st.columns(3)
@@ -218,6 +296,56 @@ if st.button("Calculate Energy and Savings", type="primary"):
     else:
         st.write("**Simple payback period:** Cannot be calculated.")
 
+    
+
+    st.subheader("💰 Financial Performance Dashboard")
+
+    st.markdown(
+        "### Annual financial comparison"
+    )
+
+    
+    st.markdown("### Annual Electricity Cost Comparison")
+
+    max_cost = max(annual_cost, 1)
+    before_width = annual_cost / max_cost * 100
+    after_width = remaining_cost / max_cost * 100
+
+    st.markdown(f"""
+    <div style="background:#101f38;padding:22px;border-radius:14px;color:white;">
+      <p style="color:#93c5fd;">BEFORE RECOVERY</p>
+      <div style="background:#334155;height:22px;border-radius:8px;">
+        <div style="background:#2563eb;width:{before_width}%;height:22px;border-radius:8px;"></div>
+      </div>
+      <b>₹{annual_cost:,.0f} / year</b>
+
+      <p style="color:#86efac;margin-top:18px;">AFTER RECOVERY</p>
+      <div style="background:#334155;height:22px;border-radius:8px;">
+        <div style="background:#16a34a;width:{after_width}%;height:22px;border-radius:8px;"></div>
+      </div>
+      <b>₹{remaining_cost:,.0f} / year</b>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.metric(
+        "Estimated Annual Savings",
+        f"₹{savings:,.0f}"
+    )
+
+    st.metric(
+        "Repair Investment",
+        f"₹{investment:,.0f}"
+    )
+
+    if savings > 0 and investment > 0:
+        st.metric(
+            "Simple Payback Period",
+            f"{payback_months:.1f} months"
+        )
+    elif investment == 0:
+        st.info("No repair investment entered.")
+    else:
+        st.info("Payback cannot be calculated with the current inputs.")
     st.subheader("Pressure review")
     if pressure > required_pressure:
         st.warning(
@@ -270,3 +398,5 @@ if st.button("Calculate Energy and Savings", type="primary"):
 
 st.divider()
 st.caption("EnergyChem AI | CHEM INNOVA | Software Prototype")
+
+
